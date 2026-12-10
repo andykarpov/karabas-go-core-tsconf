@@ -32,6 +32,7 @@ port(
 	 USB_UART_RX_IDX  : in std_logic_vector(7 downto 0);
 	 USB_UART_TX_DATA : out std_logic_vector(7 downto 0);
 	 USB_UART_TX_WR : out std_logic := '0';
+	 USB_UART_TX_FULL : in std_logic := '0'; -- the queue to the mcu is full: hold the next byte
 	 USB_UART_TX_MODE : out std_logic := '0';
 	 USB_UART_DLL : out std_logic_vector(7 downto 0);
 	 USB_UART_DLM : out std_logic_vector(7 downto 0);
@@ -358,8 +359,11 @@ begin
 		  case rs232_txstate is
 	
 			when idle => 
-				-- if tx fifo is not empty and transmitter is not busy
-				if (rs232_fifo_tx_empty = '0' and rs232_txbusy = '0') then 
+				-- if tx fifo is not empty, transmitter is not busy and the queue to the mcu
+				-- takes a byte (it was dropped before: the 32-byte queue of kg_mcu2 ran
+				-- over while the Z80 saw THRE = fifo empty, writes of the RS-232 vDOS
+				-- lost bytes). Only this machine writes the queue, 3 clocks after this.
+				if (rs232_fifo_tx_empty = '0' and rs232_txbusy = '0' and USB_UART_TX_FULL = '0') then 
 					rs232_txstate <= pull_tx_fifo;
 				end if;
 
