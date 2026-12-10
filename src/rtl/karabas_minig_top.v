@@ -193,6 +193,7 @@ wire [7:0] rtc_di, rtc_do;
 wire rtc_wr, rtc_rd;
 wire [7:0] uart_rx_data, uart_rx_idx, uart_tx_data;
 wire uart_tx_wr;
+wire [3:0] port_in_full;
 wire [7:0] uart_dlm, uart_dll;
 wire uart_dll_wr, uart_dlm_wr, uart_tx_mode;
 wire [7:0] hid_kb_status, hid_kb_dat0, hid_kb_dat1, hid_kb_dat2, hid_kb_dat3, hid_kb_dat4, hid_kb_dat5;
@@ -328,6 +329,7 @@ tsconf tsconf (
 	.usb_uart_rx_idx	(uart_rx_idx),
 	.usb_uart_tx_data	(uart_tx_data),
 	.usb_uart_tx_wr	(uart_tx_wr),
+	.usb_uart_tx_full	(port_in_full[0]),
 	.usb_uart_tx_mode	(uart_tx_mode),
 	.usb_uart_dll		(uart_dll),
 	.usb_uart_dlm		(uart_dlm),
@@ -615,7 +617,7 @@ kg_mcu2 #(
 	.PORT_IN_DATA	({ 24'd0, uart_tx_data }),
 	.PORT_IN_WR		({ 3'b000, uart_tx_wr }),
 	.PORT_CFG		(port_cfg),
-	.PORT_IN_FULL	(),
+	.PORT_IN_FULL	(port_in_full),
 	.PORT_STAT		(),
 	.PORT_STAT_WR	(),
 
