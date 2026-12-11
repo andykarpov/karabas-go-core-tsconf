@@ -1,4 +1,4 @@
-k# intermediate build files
+# intermediate build files
 *.bgn
 *.bit
 *.bld
@@ -82,3 +82,8 @@ make_core.py
 !src/karabas_mini.ut
 !src/karabas_minig.ut
 src/kg_*.stamp
+
+# local build logs, hardware test disks (made by src/sim/hw/gen_*.py), python caches
+src/build_*.log
+src/sim/hw/*.trd
+__pycache__/
