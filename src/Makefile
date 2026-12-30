@@ -55,9 +55,11 @@ JSON = core.json
 # Mini 5 since 26112201: with 4 the OPL4 path e_ch -> e_addr missed by 0.24 ns, 3 stuck in the router.
 # Mini G 5 since 26112601 (par_multi 4 5: 5 met first, 11.696 ns).
 # Mini 4 since 26121001: with 5 clk_sys missed by 1.46 ns (105 paths).
-MAP_T_go = 2
+# Go 4 and Mini G 4 since 26123001: Go missed setup with 2 and 3 (scores 17070 and 114); Mini G with 5 hung in
+# the router.
+MAP_T_go = 4
 MAP_T_mini = 4
-MAP_T_minig = 5
+MAP_T_minig = 4
 MAP_OPT = -logic_opt off -ol high -xe n -xt 0 -register_duplication off -r 4 -global_opt off -mt 2 -detail -ir off -pr b -lc off -power off
 PAR_OPT = -ol high -xe n -mt 4
 

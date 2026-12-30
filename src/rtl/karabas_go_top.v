@@ -467,6 +467,8 @@ kg_mcu2 #(
 	.ENABLE_RTC(1),
 	.RTC_SKIP_0D(0),
 	.RTC_SEND_LIMIT(8'hF0),
+	.RTC_FIFO_AW(8),	// the BIOS saves 57 NVRAM cells in a burst, the mcu takes up to 5 ms a cell
+	.RTC_WR_EDGE(1),	// rtc_wr is a clock of the Z80 long
 	.ENABLE_AUX(1),
 	.ENABLE_FT(1),
 	.ENABLE_SD2(0)
