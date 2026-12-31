@@ -13,7 +13,8 @@
     "boards": {
         "go": {"link": 2, "build": "26123001", "bitstream": "karabas_go.bin"},
         "mini": {"link": 2, "build": "26123001", "bitstream": "karabas_mini.bin"},
-        "minig": {"link": 2, "build": "26123001", "bitstream": "karabas_minig.bin"}
+        "minig": {"link": 2, "build": "26123001", "bitstream": "karabas_minig.bin"},
+        "notebook": {"link": 2, "build": "26123101", "bitstream": "karabas_notebook.bin"}
     },
     "osd": [
     {"type": "S", "name": "Covox", "options": ["Off", "On"], "default": 1, "hotkey": "Menu+F6", "page": 1},

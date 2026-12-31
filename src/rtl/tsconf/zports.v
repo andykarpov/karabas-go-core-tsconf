@@ -790,6 +790,16 @@ module zports
   assign wait_start_comport = (comport_rd || comport_wr);
 
 `ifdef IDE_HDD
+`ifdef HW_ID4
+  // the Notebook has no CF card: the ports are decoded as ever (no border on them), a read gives FF, nothing waits
+  assign ide_req = 1'b0;
+  assign ide_cs0_n = 1'b1;
+  assign ide_cs1_n = 1'b1;
+  assign ide_out = 16'hFFFF;
+  always @(posedge clk) ide_stall <= 1'b0;
+  wire [7:0] iderdodd = 8'hFF;
+  wire [7:0] iderdeven = 8'hFF;
+`else
   // IDE ports
   // do NOT generate IDE write, if neither of ide_wrhi|lo latches set and writing to NIDE10
   wire ide_cs0 = ide_even && !ide_portc8;
@@ -890,6 +900,7 @@ module zports
   wire [7:0] ideout1 = ide_wrhi_latch ? idewrreg[15:8] : din[ 7:0];
   wire [7:0] ideout0 = ide_wrlo_latch ? idewrreg[ 7:0] : din[ 7:0];
   assign ide_out = {ideout1, ideout0};
+`endif
 `endif
 
 endmodule

@@ -125,6 +125,9 @@ end
 // ---------------------------------------------------------------------------
 // per-channel state RAM {cur32, next32, lfo18, eg3, env10, tl17, kon1}
 // ---------------------------------------------------------------------------
+`ifdef HW_ID4
+(* ram_style = "distributed" *)       // the Notebook: the block RAMs go to the panel
+`endif
 reg  [112:0] st_ram [0:23];
 reg          st_we;
 reg  [4:0]   st_waddr;
@@ -575,6 +578,7 @@ reg  signed [33:0] iprod;
 // the cache of the interpolation, per channel: {pos, s0, s1} of the last fetch (s1 = the sample at the
 // position after pos); valid until the header of the channel is loaded or the RAM is written (cinv).
 // The same pos again: no fetch; pos one further: s0 = the old s1, one fetch.
+(* ram_style = "distributed" *)       // with the register of cq XST would take a block RAM
 reg  [47:0] cram [0:23];
 reg  [23:0] cvalid = 24'd0;
 reg  [23:0] cinv;
@@ -670,9 +674,17 @@ wire [15:0] pos1    = pos + 1'd1;
 wire [15:0] pos1w   = (pos1 >= endn16) ? (pos1 + c_lme[31:16]) : pos1;   // as nxt_b: past the end, the loop
 reg  [15:0] posf;    // the position fetched: pos, then pos1w with nexts (a register: the compare and the loop
                      // add of pos1w before the multiply of a12 were 13.9 ns at 84 MHz, build 26111601)
-wire [47:0] cq      = cram[e_ch];
+// karabas: cq and cpos1w through registers: e_ch -> cram -> +1 -> compare -> loop add -> compare -> e_addr was one
+// clock (up to 18 ns of 11.9 in the placements of the Notebook, the path that decided the cost table of the Mini /
+// Mini G). e_ch, endn16 and c_lme are stable from E_PREP on and the hits are used in E_FETCH, five states later:
+// the same results in the same clock.
+reg  [47:0] cq;
+reg  [15:0] cpos1w;
 wire [15:0] cpos1   = cq[47:32] + 1'd1;
-wire [15:0] cpos1w  = (cpos1 >= endn16) ? (cpos1 + c_lme[31:16]) : cpos1;
+always @(posedge clk) begin
+	cq     <= cram[e_ch];
+	cpos1w <= (cpos1 >= endn16) ? (cpos1 + c_lme[31:16]) : cpos1;
+end
 wire        c_hit0  = cvalid[e_ch] && (cq[47:32] == pos);
 wire        c_hit1  = cvalid[e_ch] && (cpos1w == pos);
 wire        late    = ({1'b0, fcnt} + ({7'd0, 5'd25 - e_ch} << 6)) > DEADLINE;

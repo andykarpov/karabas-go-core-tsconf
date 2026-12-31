@@ -87,6 +87,7 @@ module tsconf
 	output wire uart_cts,
 	
 	// ide
+`ifndef HW_ID4
 	inout wire [15:0] ide_d,
 	output wire ide_rs_n,
 	output wire [2:0] ide_a,
@@ -96,6 +97,7 @@ module tsconf
 	output wire ide_rd_n,
 	output wire ide_wr_n,
 	input wire ide_rdy,
+`endif
 	
 	// tape
 	input wire tape_in,
@@ -426,6 +428,12 @@ module tsconf
   wire vsync;
   wire hsync;
 
+`ifdef HW_ID4
+  // the Notebook has no CF card: a read gives FFFF, the writes go nowhere
+  wire [15:0] ide_d = 16'hFFFF;
+  wire ide_rs_n, ide_dir, ide_cs0_n, ide_cs1_n, ide_rd_n, ide_wr_n;
+  wire [2:0] ide_a;
+`endif
   wire [15:0] z80_ide_out;
   wire z80_ide_cs0_n;
   wire z80_ide_cs1_n;
@@ -1266,7 +1274,9 @@ wire gs_sample_t;
     .z80_req(z80_ide_req),
     .z80_rnw(!cpu_rd_n)            // this should be the direct Z80 signal
   );
+`ifndef HW_ID4
   assign ide_d = ide_dir ? 16'hZZZZ : ide_out;
+`endif
 //`endif
 
   wire [7:0] covox_beeper_out;
