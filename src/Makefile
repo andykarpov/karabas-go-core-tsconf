@@ -1,8 +1,8 @@
-# Command line build of the TS-Conf core for the three boards: the steps and options of the ISE 14.7
+# Command line build of the TS-Conf core for the four boards: the steps and options of the ISE 14.7
 # project navigator (the .xise projects of the boards, removed when this Makefile replaced them).
 #
 #   make                 all the boards (tsconf.kg)
-#   make go|mini|minig   one board: synthesis, implementation, bitstream, .kg file
+#   make go|mini|minig|notebook   one board: synthesis, implementation, bitstream, .kg file
 #   make minig-xst       one step: <board>-xst (.ngc), <board>-impl (.bin), <board>-core (.kg)
 #   make minig-report    LUTs, slices, block RAMs and the timing result of the last build (and of -coremode)
 #   make minig-coremode  the timing of the last build in the mode of the core of HDMI (Mini, Mini G; see below)
@@ -14,7 +14,7 @@
 # The boards share xst/ and _ngo/, so they are built one after the other.
 
 PART = xc6slx25-ftg256-2
-BOARDS = go mini minig
+BOARDS = go mini minig notebook
 
 SHELL = /bin/bash
 .SHELLFLAGS = -e -o pipefail -c
@@ -60,13 +60,16 @@ JSON = core.json
 MAP_T_go = 4
 MAP_T_mini = 4
 MAP_T_minig = 4
-MAP_OPT = -logic_opt off -ol high -xe n -xt 0 -register_duplication off -r 4 -global_opt off -mt 2 -detail -ir off -pr b -lc off -power off
+MAP_T_notebook = 2
+# LUT combining for the Notebook: the panel needs the room (2 met all constraints in 26123101)
+MAP_LC_notebook = auto
+MAP_OPT = -logic_opt off -ol high -xe n -xt 0 -register_duplication off -r 4 -global_opt off -mt 2 -detail -ir off -pr b -lc $(or $(MAP_LC_$(1)),off) -power off
 PAR_OPT = -ol high -xe n -mt 4
 
 # included or read by the sources, not in the prj
 INCLUDES = $(wildcard ../modules/rtl/mcu/*.vh rtl/vg93/*.vh) rtl/vg93/vg93-microcode-rom.hex rtl/tune.v rtl/tsconf/video/video_cram.mif rtl/sound/saa1099_compressor_lut.hex
 
-.PHONY: all clean $(BOARDS) $(BOARDS:=-xst) $(BOARDS:=-impl) $(BOARDS:=-core) $(BOARDS:=-report) mini-coremode minig-coremode
+.PHONY: all clean $(BOARDS) $(BOARDS:=-xst) $(BOARDS:=-impl) $(BOARDS:=-core) $(BOARDS:=-report) mini-coremode minig-coremode notebook-coremode
 
 # The pixel clock of HDMI (Mini, Mini G) is a BUFGMUX of clk_bus and the FT812 clock: its flip-flops are on both,
 # and the ucf bounds the paths from clk_bus as asynchronous ones (TS_BUS_TO_PIX). <board>-coremode runs trce again
@@ -115,7 +118,7 @@ karabas_$(1)_core.twr: karabas_$(1).bin pcf_core.py
 	@! grep -q "No timing constraints found" karabas_$(1)_core.twr || { echo "trce did not read karabas_$(1)_core.pcf"; \
 		rm -f karabas_$(1)_core.twr; exit 1; }
 endef
-$(foreach b,mini minig,$(eval $(call core_mode,$(b))))
+$(foreach b,mini minig notebook,$(eval $(call core_mode,$(b))))
 
 clean:
 	rm -f kg_*.stamp

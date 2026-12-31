@@ -25,5 +25,6 @@ A famous ZX-Evolution TS-Conf core ported to the Karabas Go hardware.
 - ZiFi (ESP8266)
 - RS232 over USB (ZXEvo + ZiFi standards supported), on the core serial port of the board (the second USB serial port, `/dev/serial/by-id/usb-Karabas_Go_<serial>-if02` on Linux)
 - RTC (with read/write support)
+- Karabas Notebook: the picture on the laptop panel (960 x 720 of 1024 x 768) and on HDMI, the FT812 on HDMI only, no CF card; not tried on hardware yet
 - OSD Menu by Win+ESC to change some settings
 

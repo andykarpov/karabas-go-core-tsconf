@@ -25,6 +25,8 @@
 ------------------------------------------------------------------------------------------------------------------*/
 
 // Warning! HW_ID2 and HW_ID3 macroses are defined in the Synthesize - XST process properties!
+// HW_ID4 with them (karabas_notebook.xst): the Karabas Notebook, a Mini G without the CF card (its lines are the LVDS
+// panel, kg_lvds_panel, and the HyperRAM) and with p and n of HDMI swapped.
 
 module karabas_minig_top (
 	//------------------ global clock --------
@@ -79,6 +81,12 @@ module karabas_minig_top (
 	input wire 				FT_DE,
 	output wire 			FT_CLK_OUT,
 
+`ifdef HW_ID4
+	//------------------ hyperram, lvds panel
+	output wire 			HR_CS_N,
+	output wire [3:0] 	LVDS_P,	// D0, D1, D2, CK
+	output wire [3:0] 	LVDS_N,
+`else
 	//------------------ cf card -------------
 	output wire [2:0] 	WA,
 	output wire [1:0] 	WCS_N,
@@ -86,6 +94,7 @@ module karabas_minig_top (
 	output wire 			WWR_N,
 	output wire 			WRESET_N,
 	inout wire [15:0] 	WD,
+`endif
 
 	//------------------ analog in/out -------	
 	output wire 			TAPE_OUT,
@@ -133,6 +142,9 @@ assign FLASH_DI 		= 1'b1;
 assign FLASH_SCK 		= 1'b0;
 assign FLASH_WP_N 	= 1'b1;
 assign FLASH_HOLD_N 	= 1'b1;
+`ifdef HW_ID4
+assign HR_CS_N 		= 1'b1;
+`endif
 
 // system clocks
 wire clk_sys, clk_8mhz, clk_bus, clk_bus_pll, clk_12mhz;
@@ -141,13 +153,24 @@ wire locked, areset;
 // VCO 50 * 37 / 2 = 925 MHz, phase 0: clk_sys 84.09 MHz (/11), clk_8 7.97 MHz (/116), clk_bus 28.03 MHz (/33,
 // every third edge of clk_sys), MIDI 12.01 MHz (/77). clk_bus was a BUFGCE of clk_sys with ce_28m. Its PLL output
 // has no BUFG in kg_pll: it drives the BUFG of clk_bus and the BUFGMUXes of hdmi_pll (no BUFG in front of them).
+// The clock pin: the Notebook has a second PLL on it. The pin (T8, bank 2) reaches the PLL of the lower half directly:
+// that one is of the panel (its BUFPLL is in bank 2 too), this one is in the upper half, through a BUFG (ucf).
+`ifdef HW_ID4
+wire clk50_pin, clk50;
+IBUFG ibufg_clk50(.I(CLK_50MHZ), .O(clk50_pin));
+BUFG bufg_clk50(.I(clk50_pin), .O(clk50));
+localparam PLL_IBUFG = 0;
+`else
+wire clk50 = CLK_50MHZ;
+localparam PLL_IBUFG = 1;
+`endif
 wire [5:0] pll_clk;
 kg_pll #(
 	.DIVCLK_DIVIDE(2), .CLKFBOUT_MULT(37),
 	.CLKOUT0_DIVIDE(11), .CLKOUT1_DIVIDE(116), .CLKOUT2_DIVIDE(33), .CLKOUT3_DIVIDE(77),
-	.BUFG_MASK(6'b001011)
+	.BUFG_MASK(6'b001011), .IBUFG(PLL_IBUFG)
 ) pll (
-	.clk_in			(CLK_50MHZ),
+	.clk_in			(clk50),
 	.rst				(1'b0),
 	.clk_out			(pll_clk),
 	.locked			(locked)
@@ -294,6 +317,7 @@ tsconf tsconf (
 	.uart_tx				(UART_TX),
 	.uart_cts			(UART_CTS),
 
+`ifndef HW_ID4
 	.ide_d				(WD),
 	.ide_rs_n			(WRESET_N),
 	.ide_a				(WA),
@@ -303,6 +327,7 @@ tsconf tsconf (
 	.ide_rd_n			(WRD_N),
 	.ide_wr_n			(WWR_N),
 	.ide_rdy				(),
+`endif
 
 	.tape_in				(tape_in_r),
 	.tape_out			(TAPE_OUT),
@@ -386,7 +411,12 @@ BUFG bufg_ft_clk(.I(ft_clk_ibufg), .O(ft_clk_int));
 wire [7:0] hdmi_freq;
 // OUTPUT_REG: the TMDS words registered before the serializers (the encoder -> serializer route missed
 // the 64 MHz FT pixel clock near 99 % slices, modules #46)
-kg_hdmi_ft #(.CLKRATE(28030303), .REF_MHZ(8'd28), .SAMPLERATE(48000), .OUTPUT_REG(1)) hdmi_top(
+`ifdef HW_ID4
+localparam TMDS_INVERT = 1, DVI_SHARE = 1;	// DVI_SHARE: about 170 LUT less, the panel needs them
+`else
+localparam TMDS_INVERT = 0, DVI_SHARE = 0;
+`endif
+kg_hdmi_ft #(.CLKRATE(28030303), .REF_MHZ(8'd28), .SAMPLERATE(48000), .OUTPUT_REG(1), .INVERT_ALL(TMDS_INVERT), .DVI_SHARE(DVI_SHARE)) hdmi_top(
 	.clk				(ft_clk_int),
 	.clk_ref			(clk_bus),
 	.clk_ref_pll	(clk_bus_pll),
@@ -502,8 +532,13 @@ wire [17*8-1:0] softsw;
 // the EVO RS232 divisor of the core (tx_mode 1) to the mcu in the config of port 0 (0 = 115200)
 wire [127:0] port_cfg = { 96'd0, 16'd0, uart_tx_mode ? { uart_dlm, uart_dll } : 16'd0 };
 
+`ifdef HW_ID4
+localparam [15:0] CORE_CAPS = 16'h1010;	// bit 12: the core drives the panel from INIT 0 to INIT 1
+`else
+localparam [15:0] CORE_CAPS = 16'h0010;
+`endif
 kg_mcu2 #(
-	.CAPS(16'h0010),	// bit 4: LD_READY driven (the SDRAM of the GS / OPL4 initialised)
+	.CAPS(CORE_CAPS),	// bit 4: LD_READY driven (the SDRAM of the GS / OPL4 initialised)
 	.SW_N(17),
 	.CS_FILTER(3),
 	.ENABLE_OSD(1),
@@ -804,6 +839,19 @@ kg_l2_osd_overlay overlay(
 	.vs_o				(osd_vs),
 	.de_o				(osd_de)
 );
+
+// --------- the panel of the Notebook --------
+// The video of the TS-Conf with the OSD (720 x 576 at 48.9 Hz) as 960 x 720 on the 1024 x 768 panel, 800 lines a frame. The
+// FT812 (vdac2_sel) is on HDMI only.
+`ifdef HW_ID4
+kg_lvds_panel #(
+	.BITS(6), .BANK_AW(11), .M640_RING(0), .M800_RING(0),
+	.M720_HTOT(2557), .M720_LINES(800), .M720_DELAY(7570), .M720_RING(2)
+) panel (
+	.clk50(clk50_pin), .on(~mcu_busy), .sclk(clk_bus), .s_rgb({osd_r, osd_g, osd_b}), .s_de(osd_de),
+	.lvds_p(LVDS_P), .lvds_n(LVDS_N), .locked()
+);
+`endif
 
 // --------- Dot Matrix --------
 

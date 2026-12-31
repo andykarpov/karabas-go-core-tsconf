@@ -1,0 +1,328 @@
+# Karabas Notebook pinout: the SO-DIMM module karabas-sodimm-pcb. Made of karabas_minig.ucf by its tools/make_ucf.py
+# (UART_TX, UART_CTS, ESP32_PCM_BCK and SD_DET_N are on other pins), without the CF card: its lines are the LVDS
+# panel and the HyperRAM here, a core of the Mini G must not run on this board. HR_CS_N, the panel and the places of the
+# PLLs are added by hand.
+
+# Clocks
+NET "CLK_50MHZ"        LOC="T8" | IOSTANDARD = LVTTL;
+
+VCCAUX = 3.3;
+
+# Misc
+NET "TAPE_IN"          LOC="N14"   | IOSTANDARD = LVCMOS33 | PULLUP;
+NET "TAPE_OUT"         LOC="M13"   | IOSTANDARD = LVCMOS33;
+
+# I2S DAC
+NET "DAC_DAT"          LOC="D14"   | IOSTANDARD = LVCMOS33;
+NET "DAC_BCK"          LOC="C15"   | IOSTANDARD = LVCMOS33;
+NET "DAC_WS"           LOC="C16"   | IOSTANDARD = LVCMOS33;
+
+# UART
+NET "UART_RX"          LOC="J4"    | IOSTANDARD = LVCMOS33 | PULLUP;
+NET "UART_TX"          LOC="K6"    | IOSTANDARD = LVCMOS33 | PULLUP;
+NET "UART_CTS"         LOC="R12"    | IOSTANDARD = LVCMOS33;
+
+# HyperRAM of the module: not used, its select high (the other lines are not driven)
+NET "HR_CS_N"          LOC="T5"    | IOSTANDARD = LVCMOS33;
+
+# The LVDS panel (kg_lvds_panel), bank 2; LVDS_D3 (M12 / M11) is not used: 6 bits a colour
+NET "LVDS_P<0>"        LOC="M9"    | IOSTANDARD = LVDS_33; # LVDS_D0P
+NET "LVDS_N<0>"        LOC="N8"    | IOSTANDARD = LVDS_33; # LVDS_D0N
+NET "LVDS_P<1>"        LOC="R9"    | IOSTANDARD = LVDS_33; # LVDS_D1P
+NET "LVDS_N<1>"        LOC="T9"    | IOSTANDARD = LVDS_33; # LVDS_D1N
+NET "LVDS_P<2>"        LOC="N9"    | IOSTANDARD = LVDS_33; # LVDS_D2P
+NET "LVDS_N<2>"        LOC="P9"    | IOSTANDARD = LVDS_33; # LVDS_D2N
+NET "LVDS_P<3>"        LOC="L10"   | IOSTANDARD = LVDS_33; # LVDS_CKP
+NET "LVDS_N<3>"        LOC="M10"   | IOSTANDARD = LVDS_33; # LVDS_CKN
+
+# ESP32-S3 I2S
+NET "ESP32_PCM_RLCK"   LOC="R2"    | IOSTANDARD = LVCMOS33 | PULLUP; # UBUS_24
+NET "ESP32_PCM_DAT"    LOC="R1"    | IOSTANDARD = LVCMOS33 | PULLDOWN; # UBUS_25
+NET "ESP32_SPI_CS_N"   LOC="K5"    | IOSTANDARD = LVCMOS33 | PULLUP; # UBUS_26
+NET "ESP32_PCM_BCK"    LOC="J6"    | IOSTANDARD = LVCMOS33 | PULLUP; # UBUS_27
+
+# SRAM
+NET "MA<0>"            LOC="L14"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MA<1>"            LOC="L13"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MA<2>"            LOC="K12"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MA<3>"            LOC="K11"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MA<4>"            LOC="J14"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MA<5>"            LOC="G14"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MA<6>"            LOC="J13"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MA<7>"            LOC="H13"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MA<8>"            LOC="J12"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MA<9>"            LOC="J11"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MA<10>"           LOC="H11"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MA<11>"           LOC="F13"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MA<12>"           LOC="G11"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MA<13>"           LOC="E13"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MA<14>"           LOC="F16"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MA<15>"           LOC="K14"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MA<16>"           LOC="K15"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MA<17>"           LOC="K16"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MA<18>"           LOC="L16"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MA<19>"           LOC="G12"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MA<20>"           LOC="M14"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MD<0>"            LOC="J16"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MD<1>"            LOC="H16"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MD<2>"            LOC="H15"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MD<3>"            LOC="H14"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MD<4>"            LOC="F15"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MD<5>"            LOC="F14"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MD<6>"            LOC="E16"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MD<7>"            LOC="E15"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MD<8>"            LOC="T15"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MD<9>"            LOC="T14"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MD<10>"           LOC="R16"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MD<11>"           LOC="R15"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MD<12>"           LOC="P16"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MD<13>"           LOC="P15"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MD<14>"           LOC="N16"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MD<15>"           LOC="M16"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MWR_N<0>"         LOC="G16"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MWR_N<1>"         LOC="R14"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MRD_N<0>"         LOC="D16"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "MRD_N<1>"         LOC="M15"    | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+
+# SDRAM
+NET "SDR_BA<0>"        LOC="M1"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "SDR_BA<1>"        LOC="N4"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "SDR_A<0>"         LOC="N3"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "SDR_A<1>"         LOC="P2"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "SDR_A<2>"         LOC="P1"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "SDR_A<3>"         LOC="P4"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "SDR_A<4>"         LOC="B1"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "SDR_A<5>"         LOC="C2"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "SDR_A<6>"         LOC="C1"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "SDR_A<7>"         LOC="F4"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "SDR_A<8>"         LOC="E4"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "SDR_A<9>"         LOC="D1"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "SDR_A<10>"        LOC="N1"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "SDR_A<11>"        LOC="D3"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "SDR_A<12>"        LOC="E3"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "SDR_CLK"          LOC="E1"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "SDR_DQM<0>"       LOC="L3"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "SDR_DQM<1>"       LOC="E2"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "SDR_WE_N"         LOC="L1"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "SDR_CAS_N"        LOC="M3"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "SDR_RAS_N"        LOC="M2"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "SDR_DQ<0>"        LOC="H2"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "SDR_DQ<1>"        LOC="H1"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "SDR_DQ<2>"        LOC="H4"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "SDR_DQ<3>"        LOC="J3"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "SDR_DQ<4>"        LOC="J1"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "SDR_DQ<5>"        LOC="K3"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "SDR_DQ<6>"        LOC="K2"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "SDR_DQ<7>"        LOC="K1"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "SDR_DQ<8>"        LOC="F2"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "SDR_DQ<9>"        LOC="F1"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "SDR_DQ<10>"       LOC="F3"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "SDR_DQ<11>"       LOC="G5"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "SDR_DQ<12>"       LOC="H5"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "SDR_DQ<13>"       LOC="G3"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "SDR_DQ<14>"       LOC="G1"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+NET "SDR_DQ<15>"       LOC="H3"     | IOSTANDARD = LVCMOS33 | DRIVE = 4 | SLEW = "FAST" | NODELAY;
+
+# SD
+NET "SD_CS_N"          LOC="L4"     | IOSTANDARD = LVCMOS33 | PULLUP;
+NET "SD_DI"            LOC="L7"     | IOSTANDARD = LVCMOS33;
+NET "SD_DO"            LOC="M7"     | IOSTANDARD = LVCMOS33 | PULLUP;
+NET "SD_CLK"           LOC="L8"     | IOSTANDARD = LVCMOS33;
+NET "SD_DET_N"         LOC="P11"     | IOSTANDARD = LVCMOS33 | PULLUP;
+
+# FT812
+NET "FT_SPI_CS_N"      LOC="F12"    | IOSTANDARD = LVCMOS33 | PULLUP;
+NET "FT_SPI_SCK"       LOC="E11"    | IOSTANDARD = LVCMOS33;
+NET "FT_SPI_MISO"      LOC="E12"    | IOSTANDARD = LVCMOS33;
+NET "FT_SPI_MOSI"      LOC="B15"    | IOSTANDARD = LVCMOS33;
+NET "FT_INT_N"         LOC="D12"    | IOSTANDARD = LVCMOS33;
+NET "FT_CLK"           LOC="A9"     | IOSTANDARD = LVCMOS33;
+NET "FT_DE"            LOC="E8"     | IOSTANDARD = LVCMOS33;
+NET "FT_CLK_OUT"       LOC="E7"     | IOSTANDARD = LVCMOS33;
+
+# VGA
+NET "VGA_R<0>"         LOC="B16"    | IOSTANDARD = LVCMOS33;
+NET "VGA_R<1>"         LOC="E10"    | IOSTANDARD = LVCMOS33;
+NET "VGA_R<2>"         LOC="C10"    | IOSTANDARD = LVCMOS33;
+NET "VGA_R<3>"         LOC="B10"    | IOSTANDARD = LVCMOS33;
+NET "VGA_R<4>"         LOC="A10"    | IOSTANDARD = LVCMOS33;
+NET "VGA_R<5>"         LOC="D9"     | IOSTANDARD = LVCMOS33;
+NET "VGA_R<6>"         LOC="C3"     | IOSTANDARD = LVCMOS33;
+NET "VGA_R<7>"         LOC="A3"     | IOSTANDARD = LVCMOS33;
+
+NET "VGA_G<0>"         LOC="C8"     | IOSTANDARD = LVCMOS33;
+NET "VGA_G<1>"         LOC="B8"     | IOSTANDARD = LVCMOS33;
+NET "VGA_G<2>"         LOC="A8"     | IOSTANDARD = LVCMOS33;
+NET "VGA_G<3>"         LOC="D8"     | IOSTANDARD = LVCMOS33;
+NET "VGA_G<4>"         LOC="C7"     | IOSTANDARD = LVCMOS33;
+NET "VGA_G<5>"         LOC="A7"     | IOSTANDARD = LVCMOS33;
+NET "VGA_G<6>"         LOC="C6"     | IOSTANDARD = LVCMOS33;
+NET "VGA_G<7>"         LOC="B6"     | IOSTANDARD = LVCMOS33;
+
+NET "VGA_B<0>"         LOC="A6"     | IOSTANDARD = LVCMOS33;
+NET "VGA_B<1>"         LOC="C5"     | IOSTANDARD = LVCMOS33;
+NET "VGA_B<2>"         LOC="B5"     | IOSTANDARD = LVCMOS33;
+NET "VGA_B<3>"         LOC="A5"     | IOSTANDARD = LVCMOS33;
+NET "VGA_B<4>"         LOC="D5"     | IOSTANDARD = LVCMOS33;
+NET "VGA_B<5>"         LOC="E6"     | IOSTANDARD = LVCMOS33;
+NET "VGA_B<6>"         LOC="A4"     | IOSTANDARD = LVCMOS33;
+NET "VGA_B<7>"         LOC="C4"     | IOSTANDARD = LVCMOS33;
+
+NET "VGA_HS"           LOC="F10"    | IOSTANDARD = LVCMOS33;
+NET "VGA_VS"           LOC="F9"     | IOSTANDARD = LVCMOS33;
+
+# MCU SPI (renamed due to actual state of the SPI pinout on the PICO side)
+NET "MCU_SCK"          LOC="C9"     | IOSTANDARD = LVCMOS33;
+NET "MCU_MOSI"         LOC="B3"     | IOSTANDARD = LVCMOS33;
+NET "MCU_MISO"         LOC="B2"     | IOSTANDARD = LVCMOS33;
+NET "MCU_CS_N"         LOC="A2"     | IOSTANDARD = LVCMOS33 | PULLUP;
+NET "MCU_IO<0>"        LOC="G6"     | IOSTANDARD = LVCMOS33 | PULLUP; # burst cs_n: idle high while the mcu does not drive it
+NET "MCU_IO<1>"        LOC="F6"     | IOSTANDARD = LVCMOS33;
+NET "MCU_IO<2>"        LOC="F7"     | IOSTANDARD = LVCMOS33; # SD2
+NET "MCU_IO<3>"        LOC="D6"     | IOSTANDARD = LVCMOS33; # FT
+NET "MCU_IO<4>"        LOC="F5"     | IOSTANDARD = LVCMOS33;
+NET "MCU_IO<5>"        LOC="D11"    | IOSTANDARD = LVCMOS33;
+
+# TMDS
+NET "TMDS_P<0>"        LOC="C13"    | IOSTANDARD = TMDS_33; # HDMI_D0P
+NET "TMDS_P<1>"        LOC="B12"    | IOSTANDARD = TMDS_33; # HDMI_D1P
+NET "TMDS_P<2>"        LOC="C11"    | IOSTANDARD = TMDS_33; # HDMI_D2P
+NET "TMDS_P<3>"        LOC="B14"    | IOSTANDARD = TMDS_33; # HDMI_CKP
+
+NET "TMDS_N<0>"        LOC="A13"    | IOSTANDARD = TMDS_33; # HDMI_D0N
+NET "TMDS_N<1>"        LOC="A12"    | IOSTANDARD = TMDS_33; # HDMI_D1N
+NET "TMDS_N<2>"        LOC="A11"    | IOSTANDARD = TMDS_33; # HDMI_D2N
+NET "TMDS_N<3>"        LOC="A14"    | IOSTANDARD = TMDS_33; # HDMI_CKN
+
+# ADC
+NET "ADC_CLK"          LOC="T6"     | IOSTANDARD = LVCMOS33;
+NET "ADC_DOUT"         LOC="R5"     | IOSTANDARD = LVCMOS33;
+NET "ADC_BCK"          LOC="T7"     | IOSTANDARD = LVCMOS33;
+NET "ADC_LRCK"         LOC="T4"     | IOSTANDARD = LVCMOS33;
+
+# MIDI
+NET "MIDI_TX"          LOC="P5"     | IOSTANDARD = LVCMOS33;
+
+# SPI FLASH
+NET "FLASH_CS_N"       LOC="T3"     | IOSTANDARD = LVCMOS33; # /CONF_CS
+NET "FLASH_DO"         LOC="P10"    | IOSTANDARD = LVCMOS33; # CONF_IO1
+NET "FLASH_DI"         LOC="T10"    | IOSTANDARD = LVCMOS33; # CONF_IO0
+NET "FLASH_SCK"        LOC="R11"    | IOSTANDARD = LVCMOS33; # CONF_CLK
+NET "FLASH_WP_N"       LOC="N12"    | IOSTANDARD = LVCMOS33; # CONF_IO2
+NET "FLASH_HOLD_N"     LOC="P12"    | IOSTANDARD = LVCMOS33; # CONF_IO3
+
+# ------------------------------------------------------------------------------------------------------------
+# Timing constraints. This block is the same in karabas_go.ucf, karabas_mini.ucf and karabas_minig.ucf; the parts
+# after it are those of the board (the FT812 and HDMI clocks of the Mini / Mini G, the ESP32 I2S of the Mini G).
+#
+# Clocks, all from one PLL on CLK_50MHZ (VCO 925 MHz), phase 0 (rtl/karabas_*_top.v):
+#   pll_clk<0> 84.09 MHz clk_sys: the SRAM controller, the SDRAM of the General Sound; ce_28m (rtl/bus_ce.v)
+#   pll_clk<1>  7.97 MHz clk_8:   the FT812 clock output and DCM_CLKGEN of the Mini / Mini G
+#   pll_clk<2> 28.03 MHz clk_bus: the machine (T80, video, memory, sound, MCU link, OSD), clk_sys / 3: every edge of
+#                                 clk_bus is an edge of clk_sys. Its BUFG is in the top (clk_bus); on the Mini /
+#                                 Mini G the PLL output also drives the BUFGMUXes of hdmi_pll.
+#   pll_clk<3> 12.01 MHz          the MIDI clock output (Go, Mini)
+# The PERIOD of CLK_50MHZ is derived onto every PLL output (and the HDMI DCM), so the paths between them are
+# analysed with their phases. No clock comes from logic and there are no latches: clk_bus was a BUFGCE of clk_sys
+# (a gated clock behind the BUFG of clk_sys); the registers on the Z80 clock (zports.v) run on clk_bus with zpos;
+# the IDE trigger latches are registers; the SAA1099 runs on clk_bus with an 8 MHz enable (it was on clk_8); the
+# /RAWREAD catcher of the FDC runs on clk_8 (it was clocked by an AND of two flip-flops).
+# ------------------------------------------------------------------------------------------------------------
+NET "CLK_50MHZ" TNM_NET = "CLK_50MHZ";
+TIMESPEC "TS_CLK_50MHZ" = PERIOD "CLK_50MHZ" 20 ns HIGH 50%;
+
+NET "clk_bus" TNM_NET = "TG_CLK_BUS";
+NET "pll_clk<1>" TNM_NET = "TG_CLK_8";
+
+# MCU link (kg_mcu): SPI mode 0 from the RP2040 at 16 MHz, bursts up to 32 MHz on the Mini G (BURST_MAX_MHZ).
+NET "MCU_SCK" TNM_NET = "TG_CLK_MCU";
+TIMESPEC "TS_CLK_MCU" = PERIOD "TG_CLK_MCU" 32 MHz;
+# MCU_SCK is not related to CLK_50MHZ, the PERIODs do not cover the paths between it and clk_bus. kg_mcu crosses
+# with toggle synchronisers (2-3 flip-flops) and holds the data registers for 8 SCK periods (a received byte)
+# or from the request to the next SCK edges (a reply word): their data paths are bounded by one SCK period.
+TIMESPEC "TS_MCU_TO_BUS" = FROM "TG_CLK_MCU" TO "TG_CLK_BUS" 31.25 ns DATAPATHONLY;
+TIMESPEC "TS_BUS_TO_MCU" = FROM "TG_CLK_BUS" TO "TG_CLK_MCU" 31.25 ns DATAPATHONLY;
+
+# clk_8 <-> clk_bus: the FDC of the Go (hrdy_fdc, vg93), a model of the 1818VG93 on its own clock, asynchronous
+# to the CPU as the chip is: it samples its pins (/CS, /RE, /WE, A, DAL, the bits of port #FF) with flip-flops on
+# clk_8 (vg93_top *_q, mr_n_sync, turbo_fdc_sync), DRQ and INTRQ go to clk_bus through two flip-flops, and a CPU
+# read gets the register the vg93 drives on DAL, which can change during the read as on the chip. The design does
+# not rely on the phase of the two clocks (7.97 against 28.03 MHz): instead of the phase analysis of the PERIODs,
+# which asks for one VCO step (1.1 ns) on some edges, the data paths are bounded by one period of clk_bus. On the
+# Mini and Mini G clk_8 drives the ODDR2 of FT_CLK_OUT and DCM_CLKGEN only.
+TIMESPEC "TS_BUS_TO_CLK8" = FROM "TG_CLK_BUS" TO "TG_CLK_8" 35 ns DATAPATHONLY;
+TIMESPEC "TS_CLK8_TO_BUS" = FROM "TG_CLK_8" TO "TG_CLK_BUS" 35 ns DATAPATHONLY;
+
+# SRAM, asynchronous, 10 ns (tAA), on the SRAM controller (rtl/tsconf/dram/sram.v, clk_sys): the address and /OE
+# come from its registers with the clk_sys edge that starts a read and the data is taken into its register three
+# clk_sys later (35.7 ns): 12 ns out + 10 ns tAA + 12 ns in + 1.7 ns of board traces. A write holds the address
+# for two clk_sys before /WE and the data for the clk_sys /WE is low.
+TIMEGRP "TG_SRAM_IN" = PADS("MD<*>");
+TIMEGRP "TG_SRAM_OUT" = "TG_SRAM_IN" PADS("MA<*>") PADS("MRD_N<*>") PADS("MWR_N<*>");
+TIMESPEC "TS_SRAM_OUT" = FROM FFS TO "TG_SRAM_OUT" 12 ns DATAPATHONLY;
+TIMESPEC "TS_SRAM_IN" = FROM "TG_SRAM_IN" TO FFS 12 ns DATAPATHONLY;
+
+# The request of the arbiter into the SRAM controller: sram.v takes it (rq, rd, bsel_r, Areg) in its idle state
+# only with cyc = ce & c3, and ce is high in the clk_sys period that ends with an edge of clk_bus (rtl/bus_ce.v):
+# what the arbiter and zmem give out after one edge of clk_bus (the CPU address -> page -> cache compare ->
+# ramreq -> next_cycle -> drnw, 12 levels) is taken at the next edge of clk_bus, three clk_sys later. At the other
+# edges of clk_sys rd / rq take 0 and Areg is written again at the edge of cyc. A multicycle of 3 clk_sys (35.6 ns,
+# with the clock skew; the paths from clk_sys keep their period).
+INST "tsconf/sram/rd" TNM = "TG_SRAM_CYC";
+INST "tsconf/sram/rq" TNM = "TG_SRAM_CYC";
+INST "tsconf/sram/bsel_r*" TNM = "TG_SRAM_CYC";
+INST "tsconf/sram/Areg*" TNM = "TG_SRAM_CYC";
+TIMESPEC "TS_BUS_TO_SRAM_CYC" = FROM "TG_CLK_BUS" TO "TG_SRAM_CYC" 35.6 ns;
+
+# ---- Mini, Mini G: FT812 and HDMI -------------------------------------------------------------------------------
+# FT_CLK: the pixel clock of the FT812 (its video goes to HDMI with ft_sel = vdac2_sel), up to 80 MHz. The FT812
+# makes it from FT_CLK_OUT (clk_8) with its own PLL: the phase is not known.
+NET "FT_CLK" TNM_NET = "TG_CLK_FT";
+TIMESPEC "TS_CLK_FT" = PERIOD "TG_CLK_FT" 80 MHz HIGH 50%;
+# The pixel clock of HDMI (hdmi_pll, the BUFGMUX clkpllin): clk_bus in the mode of the core (I0, derived from
+# CLK_50MHZ); in the FT mode the FT812 frequency, made by DCM_CLKGEN from clk_8 (I1; programmed by hdmi_pll after it
+# measured FT_CLK; the CLKFX of DCM_CLKGEN is not phase aligned with its input). DCM_SP makes the 5x serial clock. The 5x clock
+# is within the CLKFX limit of the -2 part (3.0 ns, 333 MHz) up to 64 MHz: the FT modes of 72 and 80 MHz are beyond
+# it (and were never programmed before, see hdmi_pll.v). This PERIOD analyses the FT mode at 64 MHz. ngdbuild also
+# derives one from clk_8 and the static CLKFX_MULTIPLY (32 MHz), which relates the FT pixel clock to the clocks of
+# the PLL; for the paths from clk_bus TS_BUS_TO_PIX below replaces it.
+NET "hdmi_top/hdmi_pll/clkgen" TNM_NET = "TG_CLKGEN";
+TIMESPEC "TS_CLKGEN" = PERIOD "TG_CLKGEN" 64 MHz HIGH 50%;
+NET "hdmi_top/p_clk_int" TNM_NET = "TG_CLK_PIX"; # the output of the BUFGMUX clkpllin
+# clk_bus -> the pixel clock (from registers on the falling clk_bus in hdmi_top): the data paths bounded by one
+# clk_bus period. In the FT mode only synchronisers in
+# hdmi_top take clk_bus registers (ft_sel, audio_en, the reset of hdmi_tx, the audio sample toggle, a sample held
+# for 1 / SAMPLERATE); the video of the core is not used there. In the mode of the core both are the same clock (the
+# BUFG of clk_bus and BUFGMUX I0 from one PLL output): `make <board>-coremode` analyses the routed design without the
+# PERIODs of the FT mode and this bound, so these paths get the setup and hold of clk_bus.
+TIMESPEC "TS_BUS_TO_PIX" = FROM "TG_CLK_BUS" TO "TG_CLK_PIX" 35.7 ns DATAPATHONLY;
+# FT812 video: taken at the falling FT_CLK, then into the pixel clock through kg_async_fifo (the pixel clock has the
+# frequency of FT_CLK, both from clk_8, and an unknown phase): its Gray pointers and its memory cross, bounded by
+# one FT_CLK period (a pointer is taken one clock later, a word read two clocks after its write at the earliest).
+# The reset of its write side (tx_reset_a, from clk_bus and the DCM) is released on FT_CLK through two flip-flops.
+TIMESPEC "TS_FT_TO_PIX" = FROM "TG_CLK_FT" TO "TG_CLK_PIX" 12.5 ns DATAPATHONLY;
+TIMESPEC "TS_PIX_TO_FT" = FROM "TG_CLK_PIX" TO "TG_CLK_FT" 12.5 ns DATAPATHONLY;
+TIMESPEC "TS_BUS_TO_FT" = FROM "TG_CLK_BUS" TO "TG_CLK_FT" 12.5 ns DATAPATHONLY;
+# hdmi_pll measures FT_CLK on clk_bus (freq_counter: a counter bit through two flip-flops).
+TIMESPEC "TS_FT_TO_BUS" = FROM "TG_CLK_FT" TO "TG_CLK_BUS" 12.5 ns DATAPATHONLY;
+# The select of the BUFGMUXes of hdmi_pll (mux_sel = vdac2_sel, a clk_bus register): a BUFGMUX switches without a
+# glitch at any time of S; its setup to the input clocks only decides at which of their edges.
+NET "hdmi_top/hdmi_pll/mux_sel" TIG;
+
+# ---- Mini G: ESP32 I2S ------------------------------------------------------------------------------------------
+# ESP32_PCM_BCK: the bit clock of the ESP32 (I2S master, 64 x 48 kHz), the clock of i2s_rx. A sample goes to
+# clk_bus with a strobe through two flip-flops and stays for a frame: the data paths are bounded by one clk_bus.
+NET "ESP32_PCM_BCK" TNM_NET = "TG_CLK_ESP";
+TIMESPEC "TS_CLK_ESP" = PERIOD "TG_CLK_ESP" 6.25 MHz HIGH 50%;
+TIMESPEC "TS_ESP_TO_BUS" = FROM "TG_CLK_ESP" TO "TG_CLK_BUS" 35 ns DATAPATHONLY;
+
+# ---- Notebook: the LVDS panel (kg_lvds_panel) -------------------------------------------------------------------
+# Its own PLL on CLK_50MHZ (VCO 700 MHz), panel/pll_clk<1> 100 MHz, derived from CLK_50MHZ. Between it and clk_bus
+# there are only the block RAMs of the ring and synchronisers (the frame toggle, the mode, held for a frame, the
+# switch of the outputs): the data paths bounded by one period.
+NET "panel/pll_clk<1>" TNM_NET = "TG_CLK_LCD";
+TIMESPEC "TS_BUS_TO_LCD" = FROM "TG_CLK_BUS" TO "TG_CLK_LCD" 10 ns DATAPATHONLY;
+TIMESPEC "TS_LCD_TO_BUS" = FROM "TG_CLK_LCD" TO "TG_CLK_BUS" 10 ns DATAPATHONLY;
+# The PLL of the panel next to the pin of the clock and to the BUFPLL of bank 2, that of the core in the upper half
+INST "panel/pll/pll_base_inst" LOC = "PLL_ADV_X0Y0";
+INST "pll/pll_base_inst" LOC = "PLL_ADV_X0Y1";
